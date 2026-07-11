@@ -79,3 +79,52 @@ A **Load Balancer** distributes requests among these servers.
 Vertical Scaling   = Bigger Server
 Horizontal Scaling = More Servers
 ```
+
+## Load Balancer
+
+![Image](https://images.openai.com/static-rsc-4/qyCW3dz99uNtCr8wS0Utwsb1jsRBmITBvEzBCkkRBLCVKOI8i7R4xWlfnjpv9RsiaT8LOcidxqyYMNyAkNYwvWFYBbiiSs-sbbvYM8scosWrlIN4SYJp9tsScEF-eYbX2Q8hkMk7WvbB3tB0d1PjzwKCDIH2MJV5bKTEMYdwWypfYzFVyVJrmAyhIKy5tBJM?purpose=fullsize)
+
+**Definition:**
+A **Load Balancer** is a component that **distributes incoming user requests across multiple servers** so that no single server gets overloaded.
+
+**Example:**
+If **3,000 users** visit a website at the same time:
+
+- User requests are sent to the **Load Balancer**.
+- The Load Balancer sends some requests to **Server 1**, some to **Server 2**, and some to **Server 3**.
+
+```text
+Users → Load Balancer → Server 1
+                      → Server 2
+                      → Server 3
+```
+
+**Key Point:**
+✅ Improves **performance**, **scalability**, and **availability** of the system.
+
+## API Gateway
+
+![Image](https://images.openai.com/static-rsc-4/wdZqfqg6HoyjctyfI4BFnM-D0kVLHUgC6O-ApPy3YPZnFi_6DHt7riGOoCjBIcgBcN4aNcx_NR8CGH3eDTPKXZMZpKp3f693v4lfScyOd9jCuMUAyM0mEzveq0wPp1afZjNrerFWmmsYr-guIwA3N0sn5uWaqDsrH5r33SMAEtMqXN-vbrAifZjrA5lsjSI4?purpose=fullsize)
+
+**Definition:**
+An **API Gateway** is a **single entry point** for all client requests in a microservices architecture.
+
+It receives requests from clients and forwards them to the correct service.
+
+**Example:**
+
+```text
+Mobile App / Web App
+          ↓
+      API Gateway
+      ↙    ↓    ↘
+ User   Order   Payment
+Service Service Service
+```
+
+If a user requests `/orders`, the API Gateway sends the request to the **Order Service**.
+
+**Key Point:**
+
+- **Load Balancer** → distributes traffic among **same type of servers**.
+- **API Gateway** → routes requests to **different services** and can also handle authentication, rate limiting, and logging.
