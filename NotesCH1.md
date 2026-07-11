@@ -457,3 +457,44 @@ For a social media app:
 **Interview Definition:**
 
 > A database replica is a synchronized copy of the primary database, mainly used to scale read operations and improve availability.
+
+## Caching Layer
+
+![Image](https://images.openai.com/static-rsc-4/f0Mq3gDBjlDLS1NeXz2B65OiNlvu1SsHkYCRF0dnGq8AWIr7KCyNaxhWNv694s98V3jgt0V6jYfr4eaLhJoa_GoukUwio8qj7EgUYYgDA-addTT16eCl1SoC101sGiq8nLreR02FaUmcz2VDZJsPtLB3li1tastqlcGGCMzhX2Wea-KNDUVQJz_uVHOMtAMO?purpose=fullsize)
+
+**Definition:**
+A **Caching Layer** stores **frequently accessed data in memory** so the application doesn't need to query the database every time.
+
+### Example:
+
+```text id="b4h6kj"
+User Request
+     ↓
+Cache (Redis)
+   ↙      ↘
+Hit      Miss
+ ↓         ↓
+Return   Database
+Data       ↓
+         Store in Cache
+```
+
+Suppose a user's profile is requested:
+
+- If the data exists in **Redis Cache** → return it immediately (**Cache Hit**).
+- If not → fetch from the **Database**, return it, and save it in the cache (**Cache Miss**).
+
+### Why use a cache?
+
+✅ Faster response times
+✅ Reduces database load
+✅ Handles more users
+
+### Popular Cache Tools:
+
+- [Redis](https://redis.io?utm_source=chatgpt.com)
+- [Memcached](https://memcached.org?utm_source=chatgpt.com)
+
+**Interview Definition:**
+
+> A caching layer stores frequently used data in memory to reduce database queries and improve application performance.
