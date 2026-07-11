@@ -42,15 +42,9 @@ You don't manage any servers.
 
 > Serverless is a cloud computing model where developers run code without managing servers, and the cloud provider automatically handles infrastructure and scaling.
 
-![Image](https://images.openai.com/static-rsc-4/amtFvvbCeoGTCn3oC9IQFaJjGtz-OuIY_UbULMpOxT_psCeHoIuKNQUX5htbN0eKxgYd3B1MrEXZS0Fi15MiBUtuAuYueRV-Xm1Kt3txCIE8PrGtm3NuVDJ9vbS9USsuPzHKOEaGuMUhQoSosmTfLs69H7Pi5hHuosEltadkg1ZauOcb7UPhsfQGkBSdG75z?purpose=fullsize)
-
-![Image](https://images.openai.com/static-rsc-4/-iWP3GYE77p54enyk1OzaovdAhh5wWXFOeCKAK3ccONjEFodwifE9za4VvJTEsvzRSVX4QDRWqAo642gzyWdZr4gbfv7xOWMPUr8YQYGq3ZSC6OlhEuGhDivw0Aj69YwaX2Sjtt7q3qQRBfcLRm_a3kNu6nwBQRTRtHBlA8qEVcgw_jyIz7lcyszlO6G-nWo?purpose=fullsize)
-
-![Image](https://images.openai.com/static-rsc-4/6sMcOzIEc1L_uElKbbS0BQJNz3qeXGiMawL-TpEJ6bzPdcLBZBstqbhvkPAyxY3jV9txgX048ZPVg49PXKVnZJesWO3V_MBVTVaEcW4cJniHIWYqsGYcSp-zjxTQ_XwWZHiqe2Eaa8yUZAOjqA1vXK5PDtaYn8ccCZCJ1a708TP2tyx1pGEjj74EQrMFvtHC?purpose=fullsize)
-
-![Image](https://images.openai.com/static-rsc-4/sji06fOQI9qy3tb4SgKnRWrvJmM6ONVz2sjK2rPp_Ez1mhHZwm9z-yhnwt0p-xZIBNBUgn3j6wWGPui17SSNypaQHwOnORAeuHtdptnB4RV0NebyWKGbTfL-MCzeAYYJUYC7Y1qFSJBKI_rF1wOvJdgHEREiO34X_qASl9MDYG3CK621uK6_7uceLbVUCPhd?purpose=fullsize)
-
 ## Containerization
+
+![Image](https://images.openai.com/static-rsc-4/amtFvvbCeoGTCn3oC9IQFaJjGtz-OuIY_UbULMpOxT_psCeHoIuKNQUX5htbN0eKxgYd3B1MrEXZS0Fi15MiBUtuAuYueRV-Xm1Kt3txCIE8PrGtm3NuVDJ9vbS9USsuPzHKOEaGuMUhQoSosmTfLs69H7Pi5hHuosEltadkg1ZauOcb7UPhsfQGkBSdG75z?purpose=fullsize)
 
 **Definition:**
 **Containerization** is the process of packaging an application along with all its dependencies (libraries, runtime, configurations) into a **container**.
@@ -87,9 +81,9 @@ By using a **container**, the same environment is packaged with the app, so it w
 
 > Containerization is the process of packaging an application and its dependencies into a lightweight, portable container that can run consistently across different environments.
 
-![Image](https://images.openai.com/static-rsc-4/hxSNiyrnPoFgesdYa3kueFK_VSqDfQwJBy2T0RY5LxQBCVR90u7461K2UAEhnUaqN0DLgTZrfX3UwCFGyBf7XFVvDf7ZNkXSmqGLiL5GjdGY02nylJFPyxkVl9M1MyuxL55m5yMt3zP0ocY-lY9o8ri0N5FKxPajxursX8NQBeWJZykp0X3ONNwAi1aFv1oA?purpose=fullsize)
-
 ## Kubernetes (K8s)
+
+![Image](https://images.openai.com/static-rsc-4/hxSNiyrnPoFgesdYa3kueFK_VSqDfQwJBy2T0RY5LxQBCVR90u7461K2UAEhnUaqN0DLgTZrfX3UwCFGyBf7XFVvDf7ZNkXSmqGLiL5GjdGY02nylJFPyxkVl9M1MyuxL55m5yMt3zP0ocY-lY9o8ri0N5FKxPajxursX8NQBeWJZykp0X3ONNwAi1aFv1oA?purpose=fullsize)
 
 **Definition:**
 **Kubernetes** is a tool used to **manage and orchestrate containers** automatically.
