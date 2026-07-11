@@ -128,3 +128,34 @@ If a user requests `/orders`, the API Gateway sends the request to the **Order S
 
 - **Load Balancer** → distributes traffic among **same type of servers**.
 - **API Gateway** → routes requests to **different services** and can also handle authentication, rate limiting, and logging.
+
+## EC2 Machine
+
+![Image](https://images.openai.com/static-rsc-4/MGEL0qS1sCcwtm0Fg0mJFp_25UTdWovxl_NPi7pahwYvFK_ckakI40H04GzMIyHDg2atmNeOuZXlKAGFXsobObEsgFkCgbHfN7eylMQ9XLil6lua6oSkwbSZwvjZiJSIa4jCiJzv2uLkjHMeoHv_JfePXraqiP89xY-LFdoyuZALQzp5o4YrLPfeGP8xqYhQ?purpose=fullsize)
+
+**Definition:**
+An **EC2 (Elastic Compute Cloud) instance** is a **virtual server in the cloud** provided by [Amazon Web Services (AWS)](https://aws.amazon.com?utm_source=chatgpt.com).
+
+You can install your application on it and run it just like a normal computer or server.
+
+**Example:**
+
+Instead of buying a physical server:
+
+```text
+Your Laptop
+    ↓ Deploy Code
+EC2 Instance (Cloud Server)
+    ↓
+Users access your application
+```
+
+For example, you deploy your **Node.js application** on an EC2 machine, and users access it through the internet.
+
+**Key Point:**
+
+- **EC2 = Virtual Machine (VM) in the cloud**
+- You can choose its **CPU, RAM, Storage, and OS** (Linux or Windows).
+- In interviews, you can simply say:
+
+> **"EC2 is a virtual server provided by AWS to run applications in the cloud."**
