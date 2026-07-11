@@ -260,3 +260,162 @@ The **Order Service doesn't know who receives the message**.
 **Interview Definition:**
 
 > Pub/Sub is a messaging pattern where publishers send messages to a topic, and all subscribers to that topic receive the message.
+
+## Dead Letter Queue (DLQ)
+
+![Image](https://images.openai.com/static-rsc-4/Rh54BOX-MLL_xdatmguQRnObiisJUaoMDj1VDu00RVVAN6n30Ccy76zfp6fpndzl3FriKvrfvhFtTtwES5McG7RrJbLt06tQ-GfE1sxEOCpGNnfeUTUI6ZVO_tSGIycMmMXhB9m_yIKjcVP9h21FDzwDYhlsMNfn29Zxdcoo6YcDWGc5LyDW-2XlALkn7Swo?purpose=fullsize)
+
+**Definition:**
+A **Dead Letter Queue (DLQ)** is a special queue that stores **messages that could not be processed successfully**.
+
+### Example:
+
+```text id="w1a8vz"
+Order Queue
+    ↓
+Payment Service
+    ❌ Processing Failed 3 times
+    ↓
+Dead Letter Queue (DLQ)
+```
+
+Suppose the **Payment Service** fails to process a payment message because of invalid data or a bug.
+
+After several retry attempts, the message is moved to the **DLQ** instead of blocking the main queue.
+
+### Why use a DLQ?
+
+✅ Prevents bad messages from blocking other messages.
+✅ Helps developers investigate failures later.
+✅ Improves system reliability.
+
+### Common Tools Supporting DLQ:
+
+- [RabbitMQ](https://www.rabbitmq.com?utm_source=chatgpt.com)
+- [Apache Kafka](https://kafka.apache.org?utm_source=chatgpt.com)
+- [Amazon SQS](https://aws.amazon.com/sqs/?utm_source=chatgpt.com)
+
+**Interview Definition:**
+
+> A Dead Letter Queue stores messages that failed processing after multiple retries so they can be analyzed and fixed later.
+
+## Fan-Out Architecture
+
+![Image](https://images.openai.com/static-rsc-4/03soH4jywxU9LzKqEKL-iuZS3A3wEziF1xEa5kqm0bbpAHvZJnu2k7B0uwAonIHUraGK1aJ5VYA0khfNuyolMDETxs-7xVttiG4fllYg_OwH500T8Pjnlm1292XqxJbis6tl9FRMMxHgSGPB_6I9XxpfnvdJSeid9yl9MFeqeKvYzfzaNi154HfUY2RpkLti?purpose=fullsize)
+
+**Definition:**
+**Fan-Out** means **one message is sent to multiple services at the same time**.
+
+### Example:
+
+When a user places an order:
+
+```text id="f4w1x8"
+Order Service
+      ↓
+ Message Broker
+ ↙     ↓      ↘
+Email Inventory Analytics
+Service Service  Service
+```
+
+The same **"Order Created"** event is sent to:
+
+- **Email Service** → sends confirmation email.
+- **Inventory Service** → updates stock.
+- **Analytics Service** → updates reports.
+
+### Where is it used?
+
+- Event-driven systems
+- Notifications
+- Microservices architectures
+
+### Popular Tools:
+
+- [Apache Kafka](https://kafka.apache.org?utm_source=chatgpt.com)
+- [RabbitMQ](https://www.rabbitmq.com?utm_source=chatgpt.com)
+- [Amazon SNS](https://aws.amazon.com/sns/?utm_source=chatgpt.com)
+
+**Key Point:**
+✅ **Fan-Out = One Producer → Multiple Consumers**
+
+It is essentially a common implementation of the **Pub/Sub model** in distributed systems.
+
+## Rate Limiting
+
+![Image](https://images.openai.com/static-rsc-4/xm2M1bDd6yZsvEvX9PwGkpy9wj_Wrh-VhXV1SMCM7nnJhNza08vVi7hbu7pXmf2_og1LNCv4axUQX44ipPbz6LYbsl7SZ_YC8Kiz19eMAgI49VSNj7dkFRMWUpxBdb5-Kj6qmGe53_WCroxn-NY0nQ_9qYKwuin3bO2Lf4l_K1cTo2IrO5ufY9LUWzTuM-Y1?purpose=fullsize)
+
+![Image](https://images.openai.com/static-rsc-4/eOWydLeqcdG1hmHJSx_0p54JukWz9ESmHW3fzsbtl2oQO_PDxIAM9ma21G6Wq800ubJKjn7lG4kkUuIls9PxgHT8yysTxqfJqwqJrsGNIYjlm8l7Vj0CCYvjrsJqpW2ehykPPGNg_ziRQ3Mb6hVj91b9J8Xx39a5tbDu9eVL3GqyI6IvW7-Jl5kwQEM1xkKh?purpose=fullsize)
+
+![Image](https://images.openai.com/static-rsc-4/6Nlvv1IpDQVq0V8TnkkKW11jwxbtpBpPomURug6Y_iJFwcpDQZ8Uge2ZV8EgMf85iOOxgajKCCYgjI5j_0OGvVSY7IQHUtHPXnkxQi-24IZigZfSmD2N45CPDaTr1sAXBk0MjSBV-iCZmIfRWKJ6tDG1pvOpAKRKGSsraPlxc5L8Ym-wyWyomXYztwrdp9eM?purpose=fullsize)
+
+**Definition:**
+Rate Limiting controls **how many requests a user can make in a given time period**.
+
+### Example:
+
+```text
+100 requests / minute per user
+```
+
+If a user sends **101 requests**, the extra request is rejected with **HTTP 429 (Too Many Requests)**.
+
+---
+
+## 1. Leaky Bucket Algorithm
+
+Think of a **bucket with a small hole at the bottom**.
+
+- Requests enter the bucket quickly.
+- Requests leave the bucket at a **fixed speed**.
+- If the bucket becomes full, new requests are **dropped**.
+
+### Example:
+
+```text
+Incoming: 100 req/sec
+Outgoing: 10 req/sec
+```
+
+The system processes only **10 requests/sec** steadily.
+
+✅ Produces smooth traffic.
+❌ Sudden bursts are not allowed.
+
+---
+
+## 2. Token Bucket Algorithm
+
+Think of a bucket filled with **tokens**.
+
+- Tokens are added continuously (e.g., 10 tokens/sec).
+- Each request consumes **1 token**.
+- If tokens are available → request is allowed.
+- If no tokens remain → request is rejected.
+
+### Example:
+
+```text
+Bucket size = 100 tokens
+Refill rate = 10 tokens/sec
+```
+
+If the user sends **50 requests at once**, they succeed if 50 tokens are available.
+
+✅ Allows traffic bursts.
+✅ Most commonly used in APIs.
+
+---
+
+## Interview Summary
+
+| Algorithm    | Burst Traffic | Request Flow |
+| ------------ | ------------- | ------------ |
+| Leaky Bucket | ❌ No         | Fixed Rate   |
+| Token Bucket | ✅ Yes        | Flexible     |
+
+### Most companies use:
+
+- **Token Bucket** for API rate limiting.
+- Examples: [NGINX](https://nginx.org?utm_source=chatgpt.com), [Amazon API Gateway](https://aws.amazon.com/api-gateway/?utm_source=chatgpt.com), and [Envoy Proxy](https://www.envoyproxy.io?utm_source=chatgpt.com) use token-bucket style rate limiting.
