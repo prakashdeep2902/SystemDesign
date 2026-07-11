@@ -159,3 +159,51 @@ For example, you deploy your **Node.js application** on an EC2 machine, and user
 - In interviews, you can simply say:
 
 > **"EC2 is a virtual server provided by AWS to run applications in the cloud."**
+
+## Queue System in Microservices
+
+![Image](https://images.openai.com/static-rsc-4/8oGhIWpkAS1JUmoFwc-EoA2WSSOzoATWbIDifYjA-9GdTy4B9fEkqvHLo-MZAIVvjbxLhkaZWg75rnnjqoBn7TLW1izo-_wO9m5G_KlA9W1scVJlFVRrrIRBwZBaA_OO2XIw3BWG63wqcCRpo0aYIfu-T0QNYtido0u5jB9rbRlwtK848QVO9A0fBmN6RWo-?purpose=fullsize)
+
+**Definition:**
+A **Queue** allows one microservice to send messages to another **asynchronously** without waiting for an immediate response.
+
+### Example:
+
+Suppose you have:
+
+1. **Order Service**
+2. **Email Service**
+
+When a user places an order:
+
+```text
+User
+  ↓
+Order Service
+  ↓
+Message Queue
+  ↓
+Email Service
+```
+
+- **Order Service** creates the order.
+- It sends a message like **"Send order confirmation email to user"** to the queue.
+- **Email Service** reads the message from the queue and sends the email.
+
+The **Order Service does not wait** for the email to be sent.
+
+### Why use a Queue?
+
+✅ Services become independent (loosely coupled).
+✅ Handles traffic spikes better.
+✅ If Email Service is down, messages stay in the queue and are processed later.
+
+### Popular Queue Tools:
+
+- [RabbitMQ](https://www.rabbitmq.com?utm_source=chatgpt.com)
+- [Apache Kafka](https://kafka.apache.org?utm_source=chatgpt.com)
+- [Amazon SQS](https://aws.amazon.com/sqs/?utm_source=chatgpt.com)
+
+**Interview Definition:**
+
+> A queue enables asynchronous communication between microservices by storing messages until the receiving service processes them.
