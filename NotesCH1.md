@@ -207,3 +207,56 @@ The **Order Service does not wait** for the email to be sent.
 **Interview Definition:**
 
 > A queue enables asynchronous communication between microservices by storing messages until the receiving service processes them.
+
+## Pub/Sub (Publish-Subscribe) Model
+
+![Image](https://images.openai.com/static-rsc-4/J6Ss7oU8jVTsMKfKFmKy2kGu40A13oCJKFoMzBgHWgA5KtiTo1e0qZxoe-rc1WXqKqmaczr_q9uRT1HOkHy-S-yiHnTRv9nndUr4areZWDYBdvnw4TFU_f9-23EbmUgsoF3hELfA0laxaUB8f6NWiReyzmpWHa-6DIRsbuWr9b75uBici5kgq2FTc7BnjMKl?purpose=fullsize)
+
+**Definition:**
+In the **Pub/Sub model**, a service publishes a message to a **Topic**, and **all subscribed services** receive that message.
+
+### Example:
+
+```text
+Order Service
+      ↓ Publish
+   Order Topic
+   ↙    ↓    ↘
+Email  Analytics Notification
+Service Service   Service
+```
+
+When an order is created:
+
+- **Email Service** sends a confirmation email.
+- **Analytics Service** updates reports.
+- **Notification Service** sends a push notification.
+
+The **Order Service doesn't know who receives the message**.
+
+### Difference from Queue
+
+| Queue                          | Pub/Sub                                           |
+| ------------------------------ | ------------------------------------------------- |
+| One message → One consumer     | One message → Many consumers                      |
+| Example: Order → Email Service | Example: Order → Email + Analytics + Notification |
+
+### Where is Pub/Sub used?
+
+- Sending notifications
+- Real-time analytics
+- Event-driven architectures
+- Microservices communication
+- Logging and monitoring systems
+
+### Famous Pub/Sub Tools
+
+- [Apache Kafka](https://kafka.apache.org?utm_source=chatgpt.com)
+- [Google Cloud Pub/Sub](https://cloud.google.com/pubsub?utm_source=chatgpt.com)
+- [Redis Pub/Sub](https://redis.io/docs/latest/develop/interact/pubsub/?utm_source=chatgpt.com)
+- [Amazon SNS](https://aws.amazon.com/sns/?utm_source=chatgpt.com)
+- [Apache Pulsar](https://pulsar.apache.org?utm_source=chatgpt.com)
+
+**Interview Definition:**
+
+> Pub/Sub is a messaging pattern where publishers send messages to a topic, and all subscribers to that topic receive the message.
