@@ -498,3 +498,46 @@ Suppose a user's profile is requested:
 **Interview Definition:**
 
 > A caching layer stores frequently used data in memory to reduce database queries and improve application performance.
+
+![Image](https://images.openai.com/static-rsc-4/pqpoByIG2aAMxTM2dkAjD3CejmQ8m_lddUvXRHPqVu7U5aLFMjiXIcCn2jbVTnIzlx68xjWYNhm4U_spAqPnyxaGX4zXGCHIbqhZSykrD8jdp1vKyGNnvQL4SXtxsjPSAXuHHBx6YUwEkpClH-0dLyHEk_WuyNdNlVZ3dtMeNazahq281APPI71wGAUCoLX5?purpose=fullsize)
+
+![Image](https://images.openai.com/static-rsc-4/jE832hm6l6lhK6Av9eKETnLErdsbVD9QNE9g6IRKM0HL3ZRnvT3x_y06Uo6mI45yxlTidhnn5ZZjzbDOvNbp4FXtaeblwa4kVuvDVTwDWIWBs5sNdTfcHzsMOQwMQRzHd73VyEuwwdKbLnyXuNK4lEBjqncHAKoGfSORbq7NigP4XGe1HTSrZK9QHcQ_M0JN?purpose=fullsize)
+
+## Content Delivery Network (CDN)
+
+**Definition:**
+A **CDN** is a network of servers distributed across different locations that stores copies of static content closer to users.
+
+### Example:
+
+```text id="cdn123"
+User (India)  → CDN Server (India)
+User (USA)    → CDN Server (USA)
+User (Japan)  → CDN Server (Japan)
+```
+
+Instead of every user downloading images from the main server, they get them from the **nearest CDN server**, which is faster.
+
+### What is stored in a CDN?
+
+- Images
+- Videos
+- CSS files
+- JavaScript files
+- PDFs
+
+### Why use a CDN?
+
+✅ Faster loading times
+✅ Reduces load on the main server
+✅ Improves user experience worldwide
+
+### Popular CDN Providers:
+
+- [Cloudflare](https://www.cloudflare.com?utm_source=chatgpt.com)
+- [Amazon CloudFront](https://aws.amazon.com/cloudfront/?utm_source=chatgpt.com)
+- [Akamai](https://www.akamai.com?utm_source=chatgpt.com)
+
+**Interview Definition:**
+
+> A CDN is a globally distributed network of servers that delivers content from the server closest to the user to reduce latency and improve performance.
