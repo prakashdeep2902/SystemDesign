@@ -419,3 +419,41 @@ If the user sends **50 requests at once**, they succeed if 50 tokens are availab
 
 - **Token Bucket** for API rate limiting.
 - Examples: [NGINX](https://nginx.org?utm_source=chatgpt.com), [Amazon API Gateway](https://aws.amazon.com/api-gateway/?utm_source=chatgpt.com), and [Envoy Proxy](https://www.envoyproxy.io?utm_source=chatgpt.com) use token-bucket style rate limiting.
+
+## Database Replica (Read Replica)
+
+![Image](https://images.openai.com/static-rsc-4/JUvmsv_Exvw_5O7s1N-esoRCXd9GMlZkpordzzghIOcGj3zzTQLCd4kBDOnIdlYy0y6I0pAZSQ_-YzdNCADvvcyQRGDK3xY6kUMiomtmOzJwa7uE4eIaBrb7Gpu2HAlYKMuAv-wq9zIs0tRdgoIL0e5luaHD045G8XMwAMU18cY2IDXpPtPGCf1zzIIjwW5t?purpose=fullsize)
+
+**Definition:**
+A **Database Replica** is a **copy of the main database** that stays synchronized with it.
+
+### Example:
+
+```text
+Application
+   ↓ Write
+Primary Database
+   ↓ Replication
+Replica 1    Replica 2
+(Read)       (Read)
+```
+
+- **Writes (INSERT, UPDATE, DELETE)** go to the **Primary Database**.
+- **Reads (SELECT)** can go to the **Replicas**.
+
+### Why use replicas?
+
+✅ Handles more read traffic.
+✅ Improves performance.
+✅ Provides backup if the primary database fails.
+
+### Real Example:
+
+For a social media app:
+
+- User creates a post → write to **Primary DB**.
+- Millions of users read the post → reads come from **Replicas**.
+
+**Interview Definition:**
+
+> A database replica is a synchronized copy of the primary database, mainly used to scale read operations and improve availability.
