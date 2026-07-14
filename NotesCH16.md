@@ -300,3 +300,142 @@ Queue
 You place an order, take a token, and wait.
 
 Kitchen workers process orders one by one in the background.
+
+# Push vs Pull Mechanism
+
+## 1. Push-Based Mechanism
+
+In **Push**, the producer sends data directly to consumers whenever new data arrives.
+
+### Diagram
+
+```text
+Producer
+   |
+   | Push Data
+   v
+Consumer
+```
+
+### Example
+
+- Push Notifications
+- WebSocket updates
+- Kafka Consumer Groups (broker pushes available data notifications)
+- WhatsApp message delivery
+
+Example:
+
+```text
+New Message Arrives
+       ↓
+Server immediately sends it to your phone
+```
+
+✅ Low latency
+✅ Real-time updates
+❌ Consumer can get overwhelmed if data comes too fast.
+
+---
+
+## 2. Pull-Based Mechanism
+
+In **Pull**, the consumer asks for data periodically.
+
+### Diagram
+
+```text
+Consumer
+   |
+   | Request Data
+   v
+Producer / Queue
+   |
+   | Return Data
+   v
+Consumer
+```
+
+### Example
+
+- Email refresh
+- Database polling
+- Queue workers polling messages
+- Kafka consumers fetching records
+
+Example:
+
+```text
+Worker: "Do you have messages?"
+Queue:  "Yes, here are 10 messages."
+```
+
+✅ Consumer controls speed
+✅ Better backpressure handling
+❌ Higher latency because of polling.
+
+---
+
+## Queue Example
+
+### Push Queue
+
+```text
+Producer
+   ↓
+Queue
+   ↓ Push
+Worker
+```
+
+Queue sends messages automatically.
+
+---
+
+### Pull Queue
+
+```text
+Producer
+   ↓
+Queue
+   ↑
+Worker asks every second:
+"Any messages?"
+```
+
+Worker fetches messages when ready.
+
+---
+
+## Comparison
+
+| Feature                   | Push      | Pull     |
+| ------------------------- | --------- | -------- |
+| Who starts communication? | Producer  | Consumer |
+| Latency                   | Low       | Higher   |
+| Consumer controls speed   | No        | Yes      |
+| Real-time updates         | Excellent | Good     |
+| Backpressure handling     | Harder    | Easier   |
+
+---
+
+## Real Systems
+
+### Push
+
+- WebSockets
+- Push Notifications
+- Live Chat Apps
+
+### Pull
+
+- Queue Workers
+- Kafka Consumers
+- Cron Jobs
+
+---
+
+## Interview One-Liner
+
+> **Push:** Producer sends data to consumers automatically.
+> **Pull:** Consumers request data when they are ready to process it.
